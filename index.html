@@ -145,6 +145,9 @@ html.tip-closed .tip{display:none}html.tip-closed .tipbtn{display:flex}
 .disclose{color:#5d6873;font-size:12px;margin-top:12px}
 .tested{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--ok);border-radius:12px;padding:12px 16px;margin:-8px 0 24px;font-size:14px;color:var(--sub)}
 .tested b{color:var(--text)}
+.plink[href]{color:var(--cyan);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+.prod{scroll-margin-top:90px}
+.prod.flash{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok)}
 .faq details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
 .faq summary{cursor:pointer;font-weight:600}
 .faq p{color:var(--sub);margin:10px 0 2px;font-size:15px}
@@ -340,8 +343,8 @@ footer .social a[aria-label="LINE"]:hover svg{color:#06c755}
   <h2>Toyota Hybrid <span class="tag th">TOYOTA</span></h2>
   <p class="sec-sub" data-l="th">แพ็กเสริมสำหรับ Toyota ไฮบริด ซื้อพร้อม PRO หรือเพิ่มทีหลังสำหรับเครื่องที่มี PRO แล้ว · หน้าและการตั้งค่าในหัวข้อนี้แสดง<b>เฉพาะเครื่องที่มีแพ็ก</b> เครื่องอื่นจะไม่เห็นอะไรของ Toyota เลย · อ่านจาก ELM327 ตัวเดิม ไม่ต้องติดอุปกรณ์เพิ่ม</p>
   <p class="sec-sub" data-l="en">An add-on for Toyota hybrids — buy it with PRO, or add it to a PRO unit later · the pages and settings below appear <b>only on units with the pack</b>; other units show nothing Toyota at all · read through the same ELM327, nothing extra to fit</p>
-  <p class="tested" data-l="th"><b>ทดสอบกับรถจริงแล้ว:</b> Vgate iCar Pro (Bluetooth 4.0) และ Vgate iCar Pro 2S (Bluetooth 5.3) · ELM327 ราคาถูกหลายตัวไม่รองรับคำสั่งที่ใช้อ่านลมยาง ถ้าจะซื้อแพ็กนี้ แนะนำ 2 รุ่นนี้</p>
-  <p class="tested" data-l="en"><b>Tested in real cars:</b> Vgate iCar Pro (Bluetooth 4.0) and Vgate iCar Pro 2S (Bluetooth 5.3) · many cheap ELM327 clones lack the commands the tyre reading needs — for this pack we recommend these two</p>
+  <p class="tested" data-l="th"><b>ทดสอบกับรถจริงแล้ว:</b> <a class="plink" data-prod="icar">Vgate iCar Pro</a> (Bluetooth 4.0) และ <a class="plink" data-prod="icar2s">Vgate iCar Pro 2S</a> (Bluetooth 5.3) · ELM327 ราคาถูกหลายตัวไม่รองรับคำสั่งที่ใช้อ่านลมยาง ถ้าจะซื้อแพ็กนี้ แนะนำ 2 รุ่นนี้</p>
+  <p class="tested" data-l="en"><b>Tested in real cars:</b> <a class="plink" data-prod="icar">Vgate iCar Pro</a> (Bluetooth 4.0) and <a class="plink" data-prod="icar2s">Vgate iCar Pro 2S</a> (Bluetooth 5.3) · many cheap ELM327 clones lack the commands the tyre reading needs — for this pack we recommend these two</p>
 
   <div class="feat toyota">
     <div><img class="screen" data-shot="tyre" alt="" loading="lazy">
@@ -713,6 +716,8 @@ footer .social a[aria-label="LINE"]:hover svg{color:#06c755}
     items.forEach(function (it) {
       if (!/^https:\/\//.test(it.url || "")) return;
       var a = el("a", "prod"); a.href = it.url; a.target = "_blank"; a.rel = "sponsored nofollow noopener";
+      var tt = (it.title || "").toLowerCase();                   // cards the "tested" names link to
+      if (/icar\s*pro/.test(tt)) a.id = /icar\s*pro\s*2s/.test(tt) ? "prod-icar2s" : "prod-icar";
       var pic = el("div", "pic");
       if (/^https:\/\//.test(it.image || "")) { var im = el("img"); im.src = it.image; im.alt = it.title || ""; im.loading = "lazy"; im.referrerPolicy = "no-referrer"; pic.appendChild(im); }
       if (it.shop) pic.appendChild(el("span", "shop " + it.shop.toLowerCase(), it.shop));
@@ -725,6 +730,16 @@ footer .social a[aria-label="LINE"]:hover svg{color:#06c755}
       b.appendChild(row); a.appendChild(pic); a.appendChild(b); box.appendChild(a);
     });
     if (box.children.length) { document.getElementById("parts").hidden = false; document.getElementById("nav-parts").hidden = false; }
+    // "tested with Vgate iCar Pro / 2S" (Toyota section): link to the card when the shop lists it
+    Array.prototype.forEach.call(document.querySelectorAll(".plink[data-prod]"), function (l) {
+      var card = document.getElementById("prod-" + l.getAttribute("data-prod"));
+      if (!card) return;                                       // not on sale right now: stays plain text
+      l.href = "#prod-" + l.getAttribute("data-prod");
+      l.addEventListener("click", function () {
+        card.classList.add("flash");
+        setTimeout(function () { card.classList.remove("flash"); }, 2200);
+      });
+    });
   }).catch(function () {});
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") lb.classList.remove("on"); });
 })();
