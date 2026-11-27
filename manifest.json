@@ -1,11 +1,11 @@
 {
- "version": "1.1.6",
+ "version": "1.1.7",
  "url": "https://i3ackbazoka-dotcom.github.io/cyd-obd-gauge/firmware.bin",
- "size": 1641984,
- "sha256": "af1f608e5418ca3c7d4e9468da354563cc31ee1be934460e506a86e800639682",
- "notes": "ลมยาง Toyota: ถ้ากล่องลมยางยังไม่ตอบ จะลองอ่านใหม่ทุก 1 นาที · อุณหภูมิน้ำจาก PID 67 · จอ ST7789 อัตโนมัติ",
+ "size": 1642000,
+ "sha256": "d20643966428662d6643d0b51be04f53fc369947fb7df4591f1a7b1624298046",
+ "notes": "ลมยาง Toyota: รองรับ Vgate iCar Pro 2S · บอกสาเหตุบนจอเมื่ออ่านลมยางไม่ได้",
  "ubuild": 13,
  "uurl": "https://i3ackbazoka-dotcom.github.io/cyd-obd-gauge/updater.bin",
  "usize": 1296816,
- "usha256": "ff11b98c0445824a3998733e3afdaf098ddf4f21c87a8802d7d33c6b8d5a4586"
+ "usha256": "10e2fc8105b32249b5324a47e4e8b149cf156bc77d1031ac2daaf1f7efb0bd1f"
 }
