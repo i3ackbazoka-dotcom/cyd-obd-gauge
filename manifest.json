@@ -1,9 +1,9 @@
 {
- "version": "1.1.5",
+ "version": "1.1.6",
  "url": "https://i3ackbazoka-dotcom.github.io/cyd-obd-gauge/firmware.bin",
  "size": 1641984,
- "sha256": "ae3bacc853071d9e2fd328c40fc1b8348f7b40204f56a63851dde603e3e9f694",
- "notes": "อุณหภูมิน้ำจาก PID 67 (Honda เทอร์โบ) · จอ ST7789 สีและทิศภาพถูกต้อง · ตรวจสีจอ · เลือกชิปจอในตั้งค่า",
+ "sha256": "af1f608e5418ca3c7d4e9468da354563cc31ee1be934460e506a86e800639682",
+ "notes": "ลมยาง Toyota: ถ้ากล่องลมยางยังไม่ตอบ จะลองอ่านใหม่ทุก 1 นาที · อุณหภูมิน้ำจาก PID 67 · จอ ST7789 อัตโนมัติ",
  "ubuild": 13,
  "uurl": "https://i3ackbazoka-dotcom.github.io/cyd-obd-gauge/updater.bin",
  "usize": 1296816,
