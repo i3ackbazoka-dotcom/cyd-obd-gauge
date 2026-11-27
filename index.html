@@ -143,6 +143,8 @@ html.tip-closed .tip{display:none}html.tip-closed .tipbtn{display:flex}
 @media (max-width:1439px){html:not(.tip-open) .tip{display:none}html:not(.tip-open) .tipbtn{display:flex}}
 @media (max-width:1439px){.tipbtn{top:auto;bottom:22px;transform:none}.tip{top:auto;bottom:22px;transform:none}}
 .disclose{color:#5d6873;font-size:12px;margin-top:12px}
+.tested{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--ok);border-radius:12px;padding:12px 16px;margin:-8px 0 24px;font-size:14px;color:var(--sub)}
+.tested b{color:var(--text)}
 .faq details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
 .faq summary{cursor:pointer;font-weight:600}
 .faq p{color:var(--sub);margin:10px 0 2px;font-size:15px}
@@ -338,6 +340,8 @@ footer .social a[aria-label="LINE"]:hover svg{color:#06c755}
   <h2>Toyota Hybrid <span class="tag th">TOYOTA</span></h2>
   <p class="sec-sub" data-l="th">แพ็กเสริมสำหรับ Toyota ไฮบริด ซื้อพร้อม PRO หรือเพิ่มทีหลังสำหรับเครื่องที่มี PRO แล้ว · หน้าและการตั้งค่าในหัวข้อนี้แสดง<b>เฉพาะเครื่องที่มีแพ็ก</b> เครื่องอื่นจะไม่เห็นอะไรของ Toyota เลย · อ่านจาก ELM327 ตัวเดิม ไม่ต้องติดอุปกรณ์เพิ่ม</p>
   <p class="sec-sub" data-l="en">An add-on for Toyota hybrids — buy it with PRO, or add it to a PRO unit later · the pages and settings below appear <b>only on units with the pack</b>; other units show nothing Toyota at all · read through the same ELM327, nothing extra to fit</p>
+  <p class="tested" data-l="th"><b>ทดสอบกับรถจริงแล้ว:</b> Vgate iCar Pro (Bluetooth 4.0) และ Vgate iCar Pro 2S (Bluetooth 5.3) · ELM327 ราคาถูกหลายตัวไม่รองรับคำสั่งที่ใช้อ่านลมยาง ถ้าจะซื้อแพ็กนี้ แนะนำ 2 รุ่นนี้</p>
+  <p class="tested" data-l="en"><b>Tested in real cars:</b> Vgate iCar Pro (Bluetooth 4.0) and Vgate iCar Pro 2S (Bluetooth 5.3) · many cheap ELM327 clones lack the commands the tyre reading needs — for this pack we recommend these two</p>
 
   <div class="feat toyota">
     <div><img class="screen" data-shot="tyre" alt="" loading="lazy">
@@ -481,7 +485,7 @@ footer .social a[aria-label="LINE"]:hover svg{color:#06c755}
   <p class="sec-sub" data-l="th">ไม่ต้องลงโปรแกรม ใช้เวลาประมาณ 2 นาที</p><p class="sec-sub" data-l="en">Nothing to install on your computer · about 2 minutes</p>
   <div class="need">
     <div><b>ESP32‑2432S028R</b><span data-l="th">บอร์ด "CYD" จอ 2.8" (ILI9341 · รุ่น 2 USB / ST7789 แบบทดลอง)</span><span data-l="en">the 2.8" "CYD" board (ILI9341 · "2 USB" / ST7789 in beta)</span></div>
-    <div><b><span data-l="th">ELM327 Bluetooth</span><span data-l="en">ELM327 Bluetooth</span></b><span data-l="th">แบบ Classic (v1.5 / v2.x) · ไม่รองรับแบบ BLE หรือ Wi‑Fi</span><span data-l="en">Classic (v1.5 / v2.x) · BLE or Wi‑Fi adapters won't work</span></div>
+    <div><b><span data-l="th">ELM327 Bluetooth</span><span data-l="en">ELM327 Bluetooth</span></b><span data-l="th">แบบ Classic (v1.5 / v2.x) · ไม่รองรับแบบ BLE อย่างเดียว หรือ Wi‑Fi · แนะนำ Vgate iCar Pro / iCar Pro 2S</span><span data-l="en">Classic (v1.5 / v2.x) · BLE-only or Wi‑Fi adapters won't work · we recommend the Vgate iCar Pro / iCar Pro 2S</span></div>
     <div><b><span data-l="th">สาย USB ส่งข้อมูลได้</span><span data-l="en">A data USB cable</span></b><span data-l="th">สายชาร์จอย่างเดียวจะมองไม่เห็นบอร์ด</span><span data-l="en">charge-only cables won't show the board</span></div>
     <div><b>Chrome / Edge</b><span data-l="th">บนคอม Windows / Mac / Linux (มือถือใช้ไม่ได้)</span><span data-l="en">on Windows / Mac / Linux (not on phones)</span></div>
   </div>
@@ -564,8 +568,8 @@ footer .social a[aria-label="LINE"]:hover svg{color:#06c755}
     <p data-l="th">รถที่มีช่อง OBD‑II และ ELM327 อ่านได้ (รถเบนซินในไทยส่วนใหญ่ตั้งแต่ราวปี 2008) ค่าที่ได้ขึ้นกับรถแต่ละคัน เกจจะสแกนให้เองตอนเชื่อมต่อ</p>
     <p data-l="en">Cars with an OBD‑II port that an ELM327 can read (most petrol cars from around 2008 on). Which values you get depends on the car — the gauge scans them on connect.</p></details>
   <details><summary><span data-l="th">ELM327 แบบไหนใช้ได้?</span><span data-l="en">Which ELM327 adapters work?</span></summary>
-    <p data-l="th">แบบ Bluetooth Classic (จับคู่ด้วยรหัส 1234 / 0000) ส่วนแบบ BLE (สำหรับ iPhone) และแบบ Wi‑Fi ใช้ไม่ได้</p>
-    <p data-l="en">Bluetooth Classic adapters (pairing code 1234 / 0000). BLE (iPhone-only) and Wi‑Fi adapters do not work.</p></details>
+    <p data-l="th">แบบ Bluetooth Classic (จับคู่ด้วยรหัส 1234 / 0000) ส่วนใหญ่อ่านค่าพื้นฐานได้ · แพ็ก Toyota (ลมยาง/แบตไฮบริด) ทดสอบแล้วกับ Vgate iCar Pro BT 4.0 และ iCar Pro 2S BT 5.3 (2S มีทั้ง Classic และ BLE จึงใช้ได้) · แบบ BLE อย่างเดียว (สำหรับ iPhone) และแบบ Wi‑Fi ใช้ไม่ได้</p>
+    <p data-l="en">Most Bluetooth Classic adapters (pairing code 1234 / 0000) read the basic values · the Toyota pack (tyres / hybrid) is tested with the Vgate iCar Pro BT 4.0 and iCar Pro 2S BT 5.3 (the 2S has both Classic and BLE, so it works) · BLE-only (iPhone) and Wi‑Fi adapters do not work</p></details>
   <details><summary><span data-l="th">ไฟดับระหว่างอัปเดตจะเสียไหม?</span><span data-l="en">What if power is lost during an update?</span></summary>
     <p data-l="th">ไม่เสีย ตัวอัปเดตแยกอยู่คนละส่วน เปิดเครื่องใหม่จะกลับมาที่หน้าอัปเดตให้ทำต่อ และจะติดตั้งเฉพาะไฟล์ที่ตรวจ SHA‑256 ผ่านแล้วเท่านั้น</p>
     <p data-l="en">Nothing breaks. The updater lives in its own slot; after a restart it comes back to the update screen, and it only installs files that pass the SHA‑256 check.</p></details>
